@@ -3,10 +3,15 @@ package main
 import (
 	"log"
 	"net/http"
+	"os"
 )
 
 func main() {
-	db, err := openDB("absensi.db")
+	dbPath := os.Getenv("DB_PATH")
+	if dbPath == "" {
+		dbPath = "absensi.db"
+	}
+	db, err := openDB(dbPath)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -24,7 +29,12 @@ func main() {
 		}
 	}
 
-		http.HandleFunc("/api/absen", requireKey(absenHandler(db)))
-	log.Println("server jalan di :8080")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	http.HandleFunc("/api/absen", requireKey(absenHandler(db)))
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	log.Println("server jalan di :" + port)
+	log.Fatal(http.ListenAndServe(":"+port, nil))
 }
