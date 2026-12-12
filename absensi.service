@@ -1,0 +1,11 @@
+[Unit]
+Description=Absensi Digital
+After=network.target
+
+[Service]
+WorkingDirectory=/home/USER/absensi
+ExecStart=/home/USER/absensi/run.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

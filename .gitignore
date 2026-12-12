@@ -1,3 +1,4 @@
 .env
 *.db
 absensi-server
+secrets.h
