@@ -18,6 +18,9 @@ func main() {
 		log.Fatal(err)
 	}
 	defer db.Close()
+	if jalankanPerintah(db, os.Args) {
+		return
+	}
 
 	if len(os.Args) == 4 && os.Args[1] == "set-uid" {
 		res, err := db.Exec(`UPDATE siswa SET uid = ? WHERE nama = ?`,
