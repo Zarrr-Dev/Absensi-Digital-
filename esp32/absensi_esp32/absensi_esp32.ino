@@ -10,7 +10,7 @@
 #include <Adafruit_SSD1306.h>
 #include "secrets.h"
 
-// ---- Pin (sesuai rekap) ----
+// ---- Pin ----
 #define SS_PIN  5
 #define RST_PIN 4
 #define BUZZER  32   // opsional, isi -1 kalau tidak dipasang
@@ -113,15 +113,17 @@ void kirimUID(const String &uid) {
     delay(1800);
     tampil(nama, kelas + " " + jur);
   } else if (code == 429) {
-    Serial.println("Terlalu cepat (jeda belum lewat)");
-    tampil(nama, "Terlalu cepat");
+    String sisa = doc["sisa_menit"] | "";
+    String baris2 = (sisa != "") ? ("Tunggu " + sisa + " mnt") : "Terlalu cepat";
+    Serial.println("Terlalu cepat: " + baris2);
+    tampil(nama, baris2);
     gambarWajah(MIKIR); beep(2);
   } else if (code == 409) {
     Serial.println("Sudah datang dan pulang hari ini");
     tampil(nama, "Sudah lengkap");
     gambarWajah(SEDIH); beep(2);
   } else if (code == 404) {
-    Serial.println("Kartu tidak terdaftar");
+    Serial.println("Kartu tidak terdaftar: " + uid);
     tampil("Kartu tidak", "terdaftar");
     gambarWajah(SEDIH); beep(3);
   } else if (code == 401) {
