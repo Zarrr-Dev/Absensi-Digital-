@@ -22,7 +22,7 @@ func notifOrtu(nama, kelas, jurusan, noHP, jam, jenis string) {
 		return
 	}
 	if baseURL == "" || session == "" {
-		log.Printf("[NOTIF] OPENWA_URL/OPENWA_SESSION belum diatur, skip kirim ke %s (%s)", nama, noHP)
+		log.Printf("[NOTIF] OPENWA_URL/OPENWA_SESSION belum diatur, skip kirim ke %s (%s)", nama, samarkan(noHP))
 		return
 	}
 
@@ -56,14 +56,21 @@ func notifOrtu(nama, kelas, jurusan, noHP, jam, jenis string) {
 	client := &http.Client{Timeout: 15 * time.Second}
 	resp, err := client.Do(req)
 	if err != nil {
-		log.Printf("[NOTIF] gagal kirim WA ke %s (%s): %v", nama, noHP, err)
+		log.Printf("[NOTIF] gagal kirim WA ke %s (%s): %v", nama, samarkan(noHP), err)
 		return
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode >= 300 {
-		log.Printf("[NOTIF] OpenWA balas status %d untuk %s (%s)", resp.StatusCode, nama, noHP)
+		log.Printf("[NOTIF] OpenWA balas status %d untuk %s (%s)", resp.StatusCode, nama, samarkan(noHP))
 		return
 	}
-	log.Printf("[NOTIF] terkirim (%s) ke %s (%s)", jenis, nama, noHP)
+	log.Printf("[NOTIF] terkirim (%s) ke %s (%s)", jenis, nama, samarkan(noHP))
+}
+
+func samarkan(s string) string {
+if len(s) <= 4 {
+return "****"
+}
+return strings.Repeat("*", len(s)-4) + s[len(s)-4:]
 }
