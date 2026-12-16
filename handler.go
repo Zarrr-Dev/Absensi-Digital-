@@ -66,8 +66,8 @@ func absenHandler(db *sql.DB) http.HandlerFunc {
 			writeJSON(w, 500, map[string]string{"error": "gagal simpan absen"})
 			return
 		}
-				go notifOrtu(nama, kelas, jurusan, noHP.String, now.Format("15:04"))
-		
+		go notifOrtu(nama, kelas, jurusan, noHP.String, now.Format("15:04"))
+
 		writeJSON(w, 200, map[string]string{
 			"nama": nama, "kelas": kelas, "jurusan": jurusan,
 			"waktu": now.Format("15:04:05"),
